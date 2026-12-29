@@ -31,6 +31,6 @@ const defaultschema = new mongoose.Schema({
 })
 
 
-const defaultmodel = mongoose.model('basics', defaultschema);  // 
+const defaultmodel = mongoose.model('basics', defaultschema);  // basics categoyr ya table ka name ha DB ke liye. 
 
-module.exports = defaultmodel;
+module.exports = defaultmodel; 

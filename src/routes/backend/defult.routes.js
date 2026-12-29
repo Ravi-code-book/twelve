@@ -19,4 +19,4 @@ module.exports = server => {
 
 
     server.use('/api/admin/default', route);
-}
+} 

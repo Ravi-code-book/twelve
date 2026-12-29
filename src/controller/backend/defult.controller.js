@@ -38,7 +38,11 @@ defaultmodel(datasave).save()
 
 exports.viewdata = async (request, response) => {
 
-    defaultmodel.find()
+    const condition = {
+        deletedAt : null   //  jo delete ho gya record unko view me nhi show hoge
+    }
+
+    defaultmodel.find(condition)
     .then((result)=>{
         if(result.length > 0 ){
 
@@ -135,11 +139,70 @@ defaultmodel.updateOne({ _id : request.params.id},{ $set: datasave})
 
 }
 
-exports.changestatusdata = () => {
+exports.changestatusdata = async (request, response) => {
+
+    defaultmodel.updateMany(
+        { _id: { $in: request.body.ids } },
+        [
+            {
+                $set: {
+                    status: { $not: "$status" },
+                    updatedAt: new Date()
+                }
+            }
+        ], {
+            updatePipeline : true
+        }
+    )
+        .then((result) => {
+    const data = {
+      _status: true,
+      _message: "Change status Successfully",
+      _data: result,
+    };
+    response.send(data);
+  })
+  .catch((error) => {
+    const data = {
+      _status: false,
+      _message: "No status updated",
+      _data: null,
+      _error: error,
+    };
+    response.send(data);
+  });
 
 }
 
-exports.destroydata = () => {
+exports.destroydata = async (request, response) => {  
+
+    defaultmodel.updateMany(
+        { _id: { $in: request.body.ids } },
+            {
+                $set: {
+                    deletedAt: new Date()
+                }
+            }
+        
+    )
+        .then((result) => {
+    const data = {
+      _status: true,
+      _message: "Delete Successfully",
+      _data: result,
+    };
+    response.send(data);
+  })
+  .catch((error) => {
+    const data = {
+      _status: false,
+      _message: "data Not deleted",
+      _data: null,
+      _error: error,
+    };
+    response.send(data);
+  });
+
 
 }
 

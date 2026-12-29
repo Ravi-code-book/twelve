@@ -23,7 +23,7 @@
 
 
 
- // backend routes
+ // backend routes 
 // server.post('/category/create', newdatacreate);
 
 require('./src/routes/backend/defult.routes')(server);
