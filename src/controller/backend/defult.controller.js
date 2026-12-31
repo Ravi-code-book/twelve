@@ -39,7 +39,8 @@ defaultmodel(datasave).save()
 exports.viewdata = async (request, response) => {
 
     const condition = {
-        deletedAt : null   //  jo delete ho gya record unko view me nhi show hoge
+        deletedAt : null,   //  jo delete ho gya record unko view me nhi show hoge
+        status : true   // in case of website  or admin case me dono hi show hone chaye true and false
     }
 
     defaultmodel.find(condition)
@@ -115,7 +116,7 @@ exports.updatedata = async (request, response) => {
         const datasave = request.body;
         datasave.updatedAt = new Date();
 
-defaultmodel.updateOne({ _id : request.params.id},{ $set: datasave})
+ defaultmodel.updateOne({ _id : request.params.id},{ $set: datasave})
     .then((result) =>{
         const data = {
             _status : true,
